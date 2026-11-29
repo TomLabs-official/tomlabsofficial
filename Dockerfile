@@ -7,20 +7,19 @@ RUN apt-get update && \
 
 WORKDIR /app
 
-# Create and activate the Python virtual environment
+# Create the Python virtual environment
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 # Runtime environment settings
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV NODE_ENV=production
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    NODE_ENV=production
 
-# Upgrade pip tooling before installing ML dependencies
+# Upgrade pip tooling
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel
 
-# Install CPU-only PyTorch.
-# PyPI remains the primary index; PyTorch's index is an additional source.
+# Install CPU-only PyTorch
 RUN pip install --no-cache-dir \
     --extra-index-url https://download.pytorch.org/whl/cpu \
     torch
@@ -28,8 +27,8 @@ RUN pip install --no-cache-dir \
 # Install Hugging Face Transformers
 RUN pip install --no-cache-dir transformers
 
-# Copy application files
-COPY server.js chat.py index.html chat.html ./
+# Copy the server, Python chat script, and merged homepage
+COPY server.js chat.py index.html ./
 
 # Copy the trained model
 COPY tomlabs-shakespeare ./tomlabs-shakespeare
