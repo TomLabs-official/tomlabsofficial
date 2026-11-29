@@ -8,9 +8,9 @@ RUN apt-get update && \
 
 WORKDIR /app
 
-# Install Node.js production dependencies
-COPY package*.json ./
-RUN npm ci --omit=dev
+# Install Node.js dependencies
+COPY package.json ./
+RUN npm install --omit=dev
 
 # Copy application files
 COPY server.js index.html chat.html chat.py ./
