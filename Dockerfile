@@ -8,12 +8,8 @@ RUN apt-get update && \
 
 WORKDIR /app
 
-# Install Node.js dependencies
-COPY package.json ./
-RUN npm install --omit=dev
-
 # Copy application files
-COPY server.js index.html chat.html chat.py ./
+COPY server.js chat.py index.html chat.html ./
 
 # Configure production environment
 ENV NODE_ENV=production
