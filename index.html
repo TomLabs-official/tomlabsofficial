@@ -1246,17 +1246,19 @@ return article;
 }
 
 async function checkModelStatus(){
+let statusError = null;
 try{
 const response = await fetch('/api/status',{cache:'no-store'});
 const status = await response.json();
 if(!response.ok){
+statusError = status.error;
 throw new Error(status.error || 'The model server is unavailable.');
 }
 modelReady = status.ready === true;
 setStatus(modelReady ? 'ready' : 'loading',modelReady ? 'Model ready' : 'Loading model...');
 }catch(error){
 modelReady = false;
-setStatus('failed','Server unavailable — run node server.js');
+setStatus('failed',statusError || 'Server unavailable — run node server.js');
 }
 updateControls();
 return modelReady ? 'ready' : statusElement.classList.contains('is-failed') ? 'failed' : 'loading';
