@@ -7,8 +7,8 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 MODEL_DIR = "tomlabs-shakespeare"
 
 weights_path = f"{MODEL_DIR}/model.safetensors"
-with open(weights_path, encoding="utf-8") as weights_file:
-    if weights_file.readline().strip() == "version https://git-lfs.github.com/spec/v1":
+with open(weights_path, "rb") as weights_file:
+    if weights_file.readline().strip() == b"version https://git-lfs.github.com/spec/v1":
         error = (
             "The Shakespeare GPT weights are a Git LFS pointer, not model data. "
             "Install Git LFS and run `git lfs pull` in the repository, then restart."
