@@ -78,7 +78,7 @@ output.on("line", (line) => {
 
   const pending = pendingReplies.shift();
   if (!pending) {
-    failWorker(new Error("Python returned a response with no matching request."));
+    failWorker(new Error(message.error || "Python returned a response with no matching request."));
   } else if (typeof message.reply === "string") {
     pending.resolve(message.reply);
   } else {
