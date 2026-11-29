@@ -159,8 +159,8 @@ async function readJsonBody(request) {
 const staticFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
-  ["/chat", ["chat.html", "text/html; charset=utf-8"]],
-  ["/chat.html", ["chat.html", "text/html; charset=utf-8"]],
+  ["/chat", ["index.html", "text/html; charset=utf-8"]],
+  ["/chat.html", ["index.html", "text/html; charset=utf-8"]],
 ]);
 
 const server = http.createServer(async (request, response) => {
