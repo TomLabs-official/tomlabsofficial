@@ -1,3 +1,4 @@
+
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -271,7 +272,7 @@ server.on("error", (error) => {
   pythonProcess.kill();
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, "0.0.0.0", () => {
   const chatUrl = `http://127.0.0.1:${port}/chat.html`;
   console.log(`Shakespeare GPT: ${chatUrl}`);
   console.log(`Loading the model with ${python}...`);
