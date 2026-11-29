@@ -6,6 +6,17 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 MODEL_DIR = "tomlabs-shakespeare"
 
+weights_path = f"{MODEL_DIR}/model.safetensors"
+with open(weights_path, encoding="utf-8") as weights_file:
+    if weights_file.readline().strip() == "version https://git-lfs.github.com/spec/v1":
+        error = (
+            "The Shakespeare GPT weights are a Git LFS pointer, not model data. "
+            "Install Git LFS and run `git lfs pull` in the repository, then restart."
+        )
+        if "--jsonl" in sys.argv[1:]:
+            print(json.dumps({"error": error}), flush=True)
+        raise SystemExit(error)
+
 tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
 model = AutoModelForCausalLM.from_pretrained(MODEL_DIR)
 model.eval()
